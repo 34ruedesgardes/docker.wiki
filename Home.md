@@ -69,3 +69,11 @@ Une fois ceci fait, Shipyard est accessible à l'adresse http://shipyard.34ruede
 
 Il faut ajouter l'IP à la liste des serveurs DNS utilisés par la connexion réseau.
 cf. https://www.opennicproject.org/configure-your-dns/how-to-change-dns-servers-in-windows-7/
+
+# Déploiement d'un container
+
+Il faut se rendre à l'adresse http://shipyard.34ruedesgardes.org:8080/#/deploy
+On peut spécifier explicitement sur quel nœud sera déployé le container dans la section "Swarm Constraint" :
+* Constrait : node
+* Rule : ==
+* Value : le nom ou l'ID du container
