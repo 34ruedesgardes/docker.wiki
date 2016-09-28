@@ -73,6 +73,7 @@ cf. https://www.opennicproject.org/configure-your-dns/how-to-change-dns-servers-
 # Déploiement d'un container
 
 Il faut se rendre à l'adresse http://shipyard.34ruedesgardes.org:8080/#/deploy
+
 On peut spécifier explicitement sur quel nœud sera déployé le container dans la section "Swarm Constraint" :
 * Constrait : node
 * Rule : ==
