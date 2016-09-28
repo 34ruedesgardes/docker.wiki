@@ -5,15 +5,21 @@ Bienvenue au 34 rue des Gardes !
 ## Flashage de la carte SD
 
 ```bash
-# Installation de flash (https://github.com/hypriot/flash)
-curl -O https://raw.githubusercontent.com/hypriot/flash/master/$(uname -s)/flash
+#!/bin/bash
+
+# Mise à jour de la liste des paquets
+sudo apt update
+
+# Installation locale de flash (https://github.com/hypriot/flash)
+curl -O https://raw.githubusercontent.com/34ruedesgardes/flash/fix-customization/$(uname -s)/flash
 chmod +x flash
-sudo mv flash /usr/local/bin/flash
 
 # Flashage de la carte
 sudo apt install -y uuid-runtime pv
 RPI_HOSTNAME="rpi-$(uuidgen)"
-flash --hostname $RPI_HOSTNAME --ssid ruedesgardes --password survivant75 https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
+sudo ./flash --device mmcblk0 --hostname $RPI_HOSTNAME --ssid ruedegardes --password survivant75 https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip << USERINPUT
+yes
+USERINPUT
 ```
 
 ## Connexion au RPI
