@@ -38,6 +38,14 @@ sudo ifdown wlan0
 sudo ifup wlan0
 ```
 
+## Modification du hostname
+
+```
+apt install -y uuid-runtime
+echo "rpi-$(uuidgen)" | sudo tee /etc/hostname
+sudo /etc/init.d/hostname.sh
+```
+
 ## Installation et configuration de dnsmasq
 
 ```
