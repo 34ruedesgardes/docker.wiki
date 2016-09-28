@@ -15,7 +15,7 @@ sudo dd if=hypriotos-rpi-v1.0.0.img of=/dev/mmcblk0 bs=1M
 ```bash
 RPI_IP=$(nmap -sP 192.168.1.0/24 | grep black-pearl | grep -Eo '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' | tail -n1 )
 ssh-copy-id pirate@$RPI_IP
-ssh pirate@$RPI_IP
+ssh pirate@$RPI_IP # Le mot de passe est "hypriot"
 ```
 
 ## Configuration du wifi
