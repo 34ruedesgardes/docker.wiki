@@ -3,11 +3,16 @@ Bienvenue au 34 rue des Gardes !
 # Installation de HypriotOS sur le RPI
 
 ## Flashage de la carte SD
+
 ```bash
-wget https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
-unzip hypriotos-rpi-v1.0.0.img.zip
-umount /media/$(whoami)/*
-sudo dd if=hypriotos-rpi-v1.0.0.img of=/dev/mmcblk0 bs=1M
+# Installation de flash (https://github.com/hypriot/flash)
+curl -O https://raw.githubusercontent.com/hypriot/flash/master/$(uname -s)/flash
+chmod +x flash
+sudo mv flash /usr/local/bin/flash
+
+# Flashage de la carte
+sudo apt install -y uuid-runtime
+flash --hostname=rpi-$(uuidgen) https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
 ```
 
 ## Connexion au RPI
@@ -36,14 +41,6 @@ wpa-psk "survivant75"
 EOT
 sudo ifdown wlan0
 sudo ifup wlan0
-```
-
-## Modification du hostname
-
-```
-sudo apt install -y uuid-runtime
-echo "rpi-$(uuidgen)" | sudo tee /etc/hostname
-sudo /etc/init.d/hostname.sh
 ```
 
 ## Installation et configuration de dnsmasq
