@@ -78,3 +78,7 @@ On peut spécifier explicitement sur quel nœud sera déployé le container dans
 * Constrait : node
 * Rule : ==
 * Value : le nom ou l'ID du container
+
+# Compilation d'une image compatible ARM
+
+cf. https://resin.io/blog/building-arm-containers-on-any-x86-machine-even-dockerhub/
