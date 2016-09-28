@@ -11,7 +11,7 @@ chmod +x flash
 sudo mv flash /usr/local/bin/flash
 
 # Flashage de la carte
-sudo apt install -y uuid-runtime
+sudo apt install -y uuid-runtime pv
 RPI_HOSTNAME="rpi-$(uuidgen)"
 flash --hostname $RPI_HOSTNAME --ssid ruedesgardes --password survivant75 https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
 ```
@@ -31,18 +31,6 @@ sudo apt update
 sudo apt upgrade -y
 ```
 
-## Configuration du wifi
-
-```
-sudo tee /etc/network/interfaces.d/wlan0 > /dev/null echo <<'EOT'
-allow-hotplug wlan0
-iface wlan0 inet dhcp
-wpa-ssid "ruedesgardes"
-wpa-psk "survivant75"
-EOT
-sudo ifdown wlan0
-sudo ifup wlan0
-```
 
 ## Installation et configuration de dnsmasq
 
