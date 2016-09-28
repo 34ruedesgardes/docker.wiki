@@ -77,7 +77,7 @@ Il faut se rendre à l'adresse http://shipyard.34ruedesgardes.org:8080/#/deploy
 On peut spécifier explicitement sur quel nœud sera déployé le container dans la section "Swarm Constraint" :
 * Constrait : node
 * Rule : ==
-* Value : le nom ou l'ID du container
+* Value : le nom ou l'ID du nœud (qu'on peut obtenir sur la page http://shipyard.34ruedesgardes.org:8080/#/nodes)
 
 # Compilation d'une image compatible ARM
 
