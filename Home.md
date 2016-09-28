@@ -68,13 +68,13 @@ curl -s https://raw.githubusercontent.com/janeczku/docker-shipyard-armv7/master/
 ## Architecture amd64
 
 ```
-curl -sSL https://shipyard-project.com/deploy | ACTION=node DISCOVERY=etcd://shipyard.34ruedesgardes.org:4001 bash -s
+curl -sSL https://shipyard-project.com/deploy | ACTION=node DISCOVERY=etcd://192.168.1.76:4001 bash -s
 ```
 
 ## Architecture armv7
 
 ```
-curl -s https://raw.githubusercontent.com/janeczku/docker-shipyard-armv7/master/deploy.sh | ACTION=node DISCOVERY=etcd://shipyard.34ruedesgardes.org:4001 bash -s
+curl -s https://raw.githubusercontent.com/janeczku/docker-shipyard-armv7/master/deploy.sh | ACTION=node DISCOVERY=etcd://192.168.1.76:4001 bash -s
 ```
 
 # Configuration de dnsmasq
