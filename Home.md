@@ -18,6 +18,13 @@ ssh-copy-id pirate@$RPI_IP
 ssh pirate@$RPI_IP # Le mot de passe est "hypriot"
 ```
 
+## Mise à niveau des paquets
+
+```
+sudo apt update
+sudo apt upgrade -y
+```
+
 ## Configuration du wifi
 
 ```
@@ -30,6 +37,13 @@ EOT
 sudo ifdown wlan0
 sudo ifup wlan0
 ```
+
+## Installation et configuration de dnsmasq
+
+```
+sudo apt update
+sudo apt install -y dnsmasq
+
 
 # Installation de Shipyard sur le RPI
 
