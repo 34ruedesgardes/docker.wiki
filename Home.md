@@ -1,0 +1,71 @@
+Bienvenue au 34 rue des Gardes !
+
+# Installation de HypriotOS sur le RPI
+
+## Flashage de la carte SD
+```bash
+wget https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
+unzip hypriotos-rpi-v1.0.0.img.zip
+umount /media/trivoallan/HypriotOS
+umount /media/trivoallan/root
+sudo dd if=hypriotos-rpi-v1.0.0.img of=/dev/mmcblk0 bs=1M
+```
+
+## Connexion au RPI
+
+```bash
+RPI_IP=$(nmap -sP 192.168.1.0/24 | grep black-pearl | grep -Eo '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' | tail -n1 )
+ssh-copy-id pirate@$RPI_IP
+ssh pirate@$RPI_IP
+```
+
+## Configuration du wifi
+
+```
+sudo tee /etc/network/interfaces.d/wlan0 > /dev/null echo <<'EOT'
+allow-hotplug wlan0
+iface wlan0 inet dhcp
+wpa-ssid "ruedesgardes"
+wpa-psk "survivant75"
+EOT
+sudo ifdown wlan0
+sudo ifup wlan0
+```
+
+# Installation de Shipyard sur le RPI
+
+```
+curl -s https://raw.githubusercontent.com/janeczku/docker-shipyard-armv7/master/deploy.sh | bash -s
+```
+
+# Ajout d'un nœud à Shipyard
+
+## Architecture amd64
+
+```
+curl -sSL https://shipyard-project.com/deploy | ACTION=node DISCOVERY=etcd://$RPI_IP:4001 bash -s
+```
+
+## Architecture armv7
+
+```
+curl -s https://raw.githubusercontent.com/janeczku/docker-shipyard-armv7/master/deploy.sh | ACTION=node DISCOVERY=etcd://$RPI_IP:4001 bash -s
+```
+
+# Configuration de dnsmasq
+
+## sur un poste Linux local
+
+```
+sudo apt update
+sudo apt install dnsmasq
+echo "server=/34ruedesgardes.org/192.168.1.76#53" | sudo tee /etc/dnsmasq.d/34ruedesgardes.org
+sudo service dnsmasq restart
+```
+
+Une fois ceci fait, Shipyard est accessible à l'adresse http://shipyard.34ruedesgardes.org:8080
+
+## sur un poste Windows local
+
+Il faut ajouter l'IP à la liste des serveurs DNS utilisés par la connexion réseau.
+cf. https://www.opennicproject.org/configure-your-dns/how-to-change-dns-servers-in-windows-7/
