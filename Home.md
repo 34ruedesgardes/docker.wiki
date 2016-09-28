@@ -13,7 +13,7 @@ sudo mv flash /usr/local/bin/flash
 # Flashage de la carte
 sudo apt install -y uuid-runtime
 RPI_HOSTNAME="rpi-$(uuidgen)"
-flash --hostname --ssid ruedesgardes --password survivant75 $RPI_HOSTNAME https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
+flash --hostname $RPI_HOSTNAME --ssid ruedesgardes --password survivant75 https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
 ```
 
 ## Connexion au RPI
