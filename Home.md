@@ -44,6 +44,8 @@ sudo ifup wlan0
 sudo apt update
 sudo apt install -y dnsmasq
 echo "server=/34ruedesgardes.org/192.168.1.76#53" | sudo tee /etc/dnsmasq.d/34ruedesgardes.org
+sudo sed -i '/^nameserver 127.0.0.1/d' /etc/resolv.conf
+sudo sed -i '1s/^/nameserver 127.0.0.1\n/' /etc/resolv.conf
 sudo service dnsmasq restart
 ```
 
