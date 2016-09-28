@@ -12,13 +12,14 @@ sudo mv flash /usr/local/bin/flash
 
 # Flashage de la carte
 sudo apt install -y uuid-runtime
-flash --hostname rpi-$(uuidgen) https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
+RPI_HOSTNAME="rpi-$(uuidgen)"
+flash --hostname --ssid ruedesgardes --password survivant75 $RPI_HOSTNAME https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
 ```
 
 ## Connexion au RPI
 
 ```bash
-RPI_IP=$(nmap -sP 192.168.1.0/24 | grep black-pearl | grep -Eo '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' | tail -n1 )
+RPI_IP=$(nmap -sP 192.168.1.0/24 | grep $RPI_HOSTNAME | grep -Eo '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' | tail -n1 )
 ssh-copy-id pirate@$RPI_IP
 ssh pirate@$RPI_IP # Le mot de passe est "hypriot"
 ```
