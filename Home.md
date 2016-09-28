@@ -6,8 +6,7 @@ Bienvenue au 34 rue des Gardes !
 ```bash
 wget https://downloads.hypriot.com/hypriotos-rpi-v1.0.0.img.zip
 unzip hypriotos-rpi-v1.0.0.img.zip
-umount /media/trivoallan/HypriotOS
-umount /media/trivoallan/root
+umount /media/$(whoami)/*
 sudo dd if=hypriotos-rpi-v1.0.0.img of=/dev/mmcblk0 bs=1M
 ```
 
