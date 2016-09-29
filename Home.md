@@ -2,11 +2,15 @@ Bienvenue au 34 rue des Gardes !
 
 # Création d'un serveur Shipyard maître
 
+Insérer une carte SD dans l'ordinateur et exécuter la commande suivante : 
+
 ```bash
 curl -sS https://raw.githubusercontent.com/34ruedesgardes/docker/master/bootstrap-rpi | bash -x -s -- master
 ```
 
-# Intégration d'un nouveau RaspberryPi au cluster
+# Intégration d'un nœrud au cluster
+
+Insérer une carte SD dans l'ordinateur et exécuter la commande suivante : 
 
 ```bash
 curl -sS https://raw.githubusercontent.com/34ruedesgardes/docker/master/bootstrap-rpi | bash -x -s -- node
