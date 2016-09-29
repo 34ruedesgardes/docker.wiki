@@ -14,7 +14,7 @@ curl -sS https://raw.githubusercontent.com/34ruedesgardes/docker/master/bootstra
 
 # Déploiement d'un container
 
-Il faut se rendre à l'adresse http://shipyard.34ruedesgardes.org:8080/#/deploy
+Il faut se rendre à l'adresse http://192.168.1.78:8080/#/deploy
 
 On peut spécifier explicitement sur quel nœud sera déployé le container dans la section "Swarm Constraint" :
 * Constrait : node
