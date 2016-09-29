@@ -8,7 +8,7 @@ Insérer une carte SD dans l'ordinateur et exécuter la commande suivante :
 curl -sS https://raw.githubusercontent.com/34ruedesgardes/docker/master/bootstrap-rpi | bash -x -s -- master
 ```
 
-# Intégration d'un nœrud au cluster
+# Intégration d'un nœud au cluster
 
 Insérer une carte SD dans l'ordinateur et exécuter la commande suivante : 
 
