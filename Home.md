@@ -1,12 +1,12 @@
 Bienvenue au 34 rue des Gardes !
 
-# Création d'un Serveur Shipyard maître
+# Création d'un serveur Shipyard maître
 
 ```bash
 curl -sS https://raw.githubusercontent.com/34ruedesgardes/docker/master/bootstrap-rpi | bash -x -s -- master
 ```
 
-# Configuration d'un RaspberryPi et intégration au cluster Swarm
+# Intégration d'un nouveau RaspberryPi au cluster
 
 ```bash
 curl -sS https://raw.githubusercontent.com/34ruedesgardes/docker/master/bootstrap-rpi | bash -x -s -- node
